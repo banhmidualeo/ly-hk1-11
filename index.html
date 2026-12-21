@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vật Lí 11 HK1 | Ôn Tập & Luyện Đề Chuẩn Mới</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    /* Custom scrollbar & subtle animations */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+    .katex { font-size: 1.03em; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 font-sans">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('review')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-500/20">
+          Φ
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight">Vật Lí 11 <span class="text-indigo-600 dark:text-indigo-400">HK1</span></div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Kết nối tri thức · Chương I & II</div>
+        </div>
+      </div>
+
+      <!-- Main Tabs -->
+      <nav class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+        <button id="tab-review" onclick="switchTab('review')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">
+          Ôn tập kiến thức
+        </button>
+        <button id="tab-exam" onclick="switchTab('exam')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Làm đề thi
+        </button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleFormulaDrawer(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30 dark:hover:bg-amber-500/20 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span class="hidden sm:inline">Sổ tay công thức</span>
+        </button>
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Đổi giao diện Sáng/Tối" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-600" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== SECTION 1: REVIEW ==================== -->
+    <section id="section-review" class="fade-in">
+      <!-- Config Panel -->
+      <div id="review-config" class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 mb-3">
+            Bài 1 → Bài 15 · 48 câu hỏi chuẩn hóa
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Ôn tập kiến thức Vật lí 11</h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Tùy chọn phạm vi chương, mức độ nhận thức và số lượng câu hỏi. Chấm điểm tức thì kèm lời giải chi tiết.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6">
+          <!-- Scope -->
+          <div>
+            <label class="block text-sm font-semibold mb-2.5">1. Chọn phạm vi kiến thức</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="review-scope-group">
+              <button type="button" data-value="all" class="config-btn active-scope px-4 py-3 rounded-xl border text-left transition">
+                <div class="font-semibold text-sm">Tổng ôn tất cả</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Chương I & II (Bài 1–15)</div>
+              </button>
+              <button type="button" data-value="ch1" class="config-btn px-4 py-3 rounded-xl border text-left transition">
+                <div class="font-semibold text-sm">Chương I: Dao động</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bài 1 đến Bài 7</div>
+              </button>
+              <button type="button" data-value="ch2" class="config-btn px-4 py-3 rounded-xl border text-left transition">
+                <div class="font-semibold text-sm">Chương II: Sóng</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bài 8 đến Bài 15</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Level -->
+          <div>
+            <label class="block text-sm font-semibold mb-2.5">2. Chọn mức độ câu hỏi</label>
+            <div class="flex flex-wrap gap-2" id="review-level-group">
+              <button type="button" data-value="all" class="level-btn px-3.5 py-2 rounded-xl border text-sm font-medium transition">Tất cả mức độ</button>
+              <button type="button" data-value="NB" class="level-btn px-3.5 py-2 rounded-xl border text-sm font-medium transition">Nhận biết (Dễ)</button>
+              <button type="button" data-value="TH" class="level-btn px-3.5 py-2 rounded-xl border text-sm font-medium transition">Thông hiểu (TB)</button>
+              <button type="button" data-value="VD" class="level-btn px-3.5 py-2 rounded-xl border text-sm font-medium transition">Vận dụng (Khá)</button>
+              <button type="button" data-value="VDC" class="level-btn px-3.5 py-2 rounded-xl border text-sm font-medium transition">Vận dụng cao (Khó)</button>
+            </div>
+          </div>
+
+          <!-- Count -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <label for="review-count-input" class="block text-sm font-semibold">3. Số lượng câu hỏi (tùy chọn 1 – 40 câu)</label>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs text-slate-500 dark:text-slate-400">Đã chọn:</span>
+                <input
+                  id="review-count-input"
+                  type="number"
+                  min="1"
+                  max="40"
+                  value="10"
+                  class="w-16 px-2.5 py-1 rounded-lg border border-indigo-400 bg-indigo-50/60 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">câu</span>
+              </div>
+            </div>
+            <input
+              id="review-count-slider"
+              type="range"
+              min="1"
+              max="40"
+              value="10"
+              class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-600 mb-3"
+            />
+            <div class="grid grid-cols-4 gap-2" id="review-count-group">
+              <button type="button" data-value="10" class="count-btn py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">10 câu</button>
+              <button type="button" data-value="20" class="count-btn py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">20 câu</button>
+              <button type="button" data-value="30" class="count-btn py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">30 câu</button>
+              <button type="button" data-value="40" class="count-btn py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">40 câu</button>
+            </div>
+            <p id="review-available-hint" class="text-xs text-slate-500 dark:text-slate-400 mt-2.5"></p>
+          </div>
+
+          <button onclick="startReview()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/25 transition active:scale-[0.99]">
+            Bắt đầu ôn tập ngay →
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Active Quiz -->
+      <div id="review-quiz" class="hidden max-w-3xl mx-auto">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <button onclick="resetReview()" class="text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white flex items-center gap-1">
+            ← Đổi cấu hình
+          </button>
+          <div class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400" id="review-progress-text">Câu 1 / 10</div>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+          <div id="review-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <div id="review-question-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7"></div>
+
+        <div class="flex items-center justify-between mt-5 gap-3">
+          <button id="review-prev-btn" onclick="reviewNavigate(-1)" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            ← Câu trước
+          </button>
+          <button id="review-next-btn" onclick="reviewNavigate(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Summary -->
+      <div id="review-summary" class="hidden max-w-3xl mx-auto"></div>
+    </section>
+
+    <!-- ==================== SECTION 2: EXAM ==================== -->
+    <section id="section-exam" class="hidden fade-in">
+      <div id="exam-config">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 mb-3">
+            Cấu trúc thi mới GDPT 2018 · Không tự luận
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Làm đề thi Vật lí 11 HK1</h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Bao gồm đầy đủ 3 phần: Trắc nghiệm nhiều lựa chọn (I), Đúng/Sai 4 ý (II), và Trả lời ngắn (III).
+          </p>
+        </div>
+
+        <!-- Exam Style Selector: Official (50') vs Practice (Untimed + Hints/Explanations) -->
+        <div class="max-w-2xl mx-auto mb-7 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-2" id="exam-style-selector">
+          <button type="button" data-style="official" onclick="setExamStyle('official')" class="exam-style-btn flex items-start gap-3 p-3.5 rounded-xl border-2 border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15 text-left transition">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-base">⏱</div>
+            <div>
+              <div class="font-bold text-sm text-indigo-800 dark:text-indigo-200">Thi thật (Chính thức)</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Tính giờ 50 phút, tự nộp khi hết giờ, ẩn gợi ý & lời giải.</div>
+            </div>
+          </button>
+          <button type="button" data-style="practice" onclick="setExamStyle('practice')" class="exam-style-btn flex items-start gap-3 p-3.5 rounded-xl border-2 border-transparent hover:border-slate-300 dark:hover:border-slate-700 text-left transition">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center text-base">💡</div>
+            <div>
+              <div class="font-bold text-sm">Luyện tập (Tự do)</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Không tính giờ, có nút Gợi ý & Xem giải nghĩa từng câu.</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Mode 1: Basic - Good -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-emerald-400 dark:hover:border-emerald-500/60 transition shadow-sm">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg mb-4">1</div>
+              <h2 class="text-lg font-bold mb-1.5">Đề Cơ bản – Khá</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Tập trung Nhận biết, Thông hiểu và Vận dụng vừa sức giúp nắm chắc điểm nền.</p>
+              <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 mb-6">
+                <li>• Thời gian: <strong class="exam-time-badge">50 phút (Thi thật)</strong></li>
+                <li>• Số lượng: <strong>14 câu</strong> (P.I: 10, P.II: 2, P.III: 2)</li>
+                <li>• Mức độ: NB, TH, VD nhẹ</li>
+              </ul>
+            </div>
+            <button onclick="startExam('basic')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+              Bắt đầu đề Cơ bản – Khá
+            </button>
+          </div>
+
+          <!-- Mode 2: Hard -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-rose-400 dark:hover:border-rose-500/60 transition shadow-sm">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-lg mb-4">2</div>
+              <h2 class="text-lg font-bold mb-1.5">Đề Những câu khó</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Chuyên sâu Vận dụng & Vận dụng cao: bẫy lý thuyết, giao thoa, sóng dừng, vòng tròn lượng giác.</p>
+              <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 mb-6">
+                <li>• Thời gian: <strong class="exam-time-badge">50 phút (Thi thật)</strong></li>
+                <li>• Số lượng: <strong>12 câu</strong> (P.I: 6, P.II: 3, P.III: 3)</li>
+                <li>• Mức độ: VD & VDC chọn lọc</li>
+              </ul>
+            </div>
+            <button onclick="startExam('hard')" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
+              Chinh phục câu khó
+            </button>
+          </div>
+
+          <!-- Mode 3: Full 40-30-20-10 -->
+          <div class="bg-gradient-to-br from-indigo-50/80 to-violet-50/80 dark:from-indigo-950/40 dark:to-violet-950/40 rounded-2xl border-2 border-indigo-500/80 p-6 flex flex-col justify-between shadow-md relative overflow-hidden">
+            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-600 text-white">Chuẩn 40-30-20-10</span>
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg mb-4">3</div>
+              <h2 class="text-lg font-bold mb-1.5">Đề Tổng hòa chuẩn mới</h2>
+              <p class="text-sm text-slate-700 dark:text-slate-300 mb-4">Đúng tỷ lệ <strong>40% NB – 30% TH – 20% VD – 10% VDC</strong>, xáo trộn ngẫu nhiên qua cả 3 phần.</p>
+              <ul class="text-xs text-slate-700 dark:text-slate-300 space-y-1.5 mb-6">
+                <li>• Thời gian: <strong class="exam-time-badge">50 phút (Thi thật)</strong></li>
+                <li>• Số lượng: <strong>20 câu</strong> (P.I: 12, P.II: 4, P.III: 4)</li>
+                <li>• Chấm điểm thang <strong>10.0</strong> chuẩn cấu trúc</li>
+              </ul>
+            </div>
+            <button onclick="startExam('standard')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition">
+              Làm đề Tổng hòa 40-30-20-10
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Active Interface -->
+      <div id="exam-active" class="hidden">
+        <!-- Sticky Top Bar inside Exam -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400" id="exam-mode-label">Đề Tổng hòa 40-30-20-10</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400" id="exam-part-subtitle">Phần I: Trắc nghiệm nhiều lựa chọn</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-sm" id="exam-timer-box">
+              <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span id="exam-timer">45:00</span>
+            </div>
+            <button id="exam-submit-btn" onclick="openConfirmSubmitModal()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition">
+              Nộp bài
+            </button>
+            <button id="exam-new-btn" onclick="startExam(examState.mode)" class="hidden px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm transition">
+              Tạo đề mới
+            </button>
+          </div>
+        </div>
+
+        <!-- Exam Result Banner (shown after submit) -->
+        <div id="exam-result-banner" class="hidden mb-5"></div>
+
+        <!-- Exam Grid: Question Area + Navigator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Questions List -->
+          <div class="lg:col-span-8 space-y-4" id="exam-questions-container"></div>
+
+          <!-- Side Navigator -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm">Bảng điều hướng câu hỏi</h3>
+              <span id="exam-answered-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/20 đã làm</span>
+            </div>
+            <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 mb-4" id="exam-nav-grid"></div>
+            <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đã làm</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Xem lại</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded border border-slate-300 dark:border-slate-600 inline-block"></span> Chưa làm</span>
+            </div>
+            <button onclick="exitExamToConfig()" class="w-full mt-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+              ← Quay lại chọn đề
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FORMULA HANDBOOK DRAWER -->
+  <div id="formula-overlay" onclick="toggleFormulaDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm hidden opacity-0 transition-opacity"></div>
+  <aside id="formula-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-base">Sổ tay công thức nhanh</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Vật lí 11 HK1 · Chương I & II</p>
+      </div>
+      <button onclick="toggleFormulaDrawer(false)" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5 text-sm">
+      <!-- Chapter 1 -->
+      <div>
+        <h3 class="font-bold text-indigo-600 dark:text-indigo-400 mb-2">Chương I: Dao động (Bài 1–7)</h3>
+        <div class="space-y-2.5 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl">
+          <div><strong>Li độ:</strong> $x = A\cos(\omega t + \varphi)$</div>
+          <div><strong>Tần số góc:</strong> $\omega = \dfrac{2\pi}{T} = 2\pi f$</div>
+          <div><strong>Vận tốc:</strong> $v = -\omega A\sin(\omega t + \varphi)$, $v_{\max} = \omega A$ (sớm pha $\frac{\pi}{2}$ so với $x$)</div>
+          <div><strong>Gia tốc:</strong> $a = -\omega^2 x$, $a_{\max} = \omega^2 A$ (ngược pha với $x$)</div>
+          <div><strong>Độc lập thời gian:</strong> $\left(\dfrac{x}{A}\right)^2 + \left(\dfrac{v}{\omega A}\right)^2 = 1$</div>
+          <div><strong>Động năng / Thế năng:</strong> $W_đ = \frac{1}{2}mv^2$, $W_t = \frac{1}{2}m\omega^2 x^2 = \frac{1}{2}kx^2$</div>
+          <div><strong>Cơ năng:</strong> $W = W_đ + W_t = \frac{1}{2}m\omega^2 A^2 = \frac{1}{2}kA^2$</div>
+          <div><strong>Con lắc lò xo:</strong> $T = 2\pi\sqrt{\dfrac{m}{k}}$ · <strong>Con lắc đơn:</strong> $T = 2\pi\sqrt{\dfrac{l}{g}}$</div>
+          <div><strong>Cộng hưởng:</strong> $f = f_0$ ($\Omega = \omega_0$) $\Rightarrow A_{\max}$</div>
+        </div>
+      </div>
+      <!-- Chapter 2 -->
+      <div>
+        <h3 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">Chương II: Sóng (Bài 8–15)</h3>
+        <div class="space-y-2.5 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl">
+          <div><strong>Bước sóng:</strong> $\lambda = vT = \dfrac{v}{f}$</div>
+          <div><strong>Độ lệch pha theo khoảng cách:</strong> $\Delta\varphi = \dfrac{2\pi d}{\lambda}$</div>
+          <div><strong>Sóng ngang:</strong> $\vec{u} \perp \vec{v}$ (rắn, mặt lỏng). <strong>Sóng dọc:</strong> $\vec{u} \parallel \vec{v}$ (rắn, lỏng, khí).</div>
+          <div><strong>Sóng điện từ:</strong> Sóng ngang, truyền trong chân không với $c = 3\cdot 10^8\text{ m/s}$, $\lambda = \frac{c}{f}$.</div>
+          <div><strong>Giao thoa (2 nguồn cùng pha):</strong></div>
+          <div class="pl-3">• Cực đại: $d_2 - d_1 = k\lambda$</div>
+          <div class="pl-3">• Cực tiểu: $d_2 - d_1 = (k + 0{,}5)\lambda$</div>
+          <div><strong>Sóng dừng:</strong></div>
+          <div class="pl-3">• 2 đầu cố định: $l = k\dfrac{\lambda}{2}$ ($k$ bó, $k+1$ nút, $k$ bụng)</div>
+          <div class="pl-3">• 1 đầu cố định, 1 đầu tự do: $l = (2k+1)\dfrac{\lambda}{4}$</div>
+          <div><strong>Đo tốc độ âm (cột khí):</strong> $l_2 - l_1 = \dfrac{\lambda}{2} \Rightarrow v = \lambda f$</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CUSTOM CONFIRM MODAL (No alert/confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-2xl">
+      <h3 class="font-bold text-lg mb-2">Xác nhận nộp bài?</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 dark:text-slate-400 mb-5"></p>
+      <div class="flex gap-2.5 justify-end">
+        <button onclick="closeConfirmSubmitModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Làm tiếp</button>
+        <button onclick="submitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    Vật Lí 11 HK1 (Kết nối tri thức) · Ngân hàng 48 câu hỏi chuẩn hóa kèm lời giải chi tiết
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. QUESTION BANK (48 high-quality Physics 11 HK1 questions: Ch1 & Ch2)
+    //    chapter: 'ch1' | 'ch2'
+    //    level: 'NB' (40%) | 'TH' (30%) | 'VD' (20%) | 'VDC' (10%)
+    //    type: 'mcq' | 'tf' | 'short'
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- CHƯƠNG I: DAO ĐỘNG (MCQ - NB) ---
+      {
+        id: 1, chapter: 'ch1', lesson: 'Bài 1', level: 'NB', type: 'mcq',
+        question: 'Dao động điều hòa là dao động mà li độ của vật là một hàm ... theo thời gian.',
+        options: ['bậc nhất', 'bậc hai', 'cosin (hoặc sin)', 'lôgarit'],
+        answer: 2,
+        explanation: 'Theo định nghĩa, dao động điều hòa có phương trình li độ $x = A\\cos(\\omega t + \\varphi)$ (hàm cosin hoặc sin theo thời gian).'
+      },
+      {
+        id: 2, chapter: 'ch1', lesson: 'Bài 2', level: 'NB', type: 'mcq',
+        question: 'Trong phương trình dao động điều hòa $x = A\\cos(\\omega t + \\varphi)$, đại lượng $(\\omega t + \\varphi)$ gọi là',
+        options: ['biên độ dao động.', 'pha dao động tại thời điểm $t$.', 'pha ban đầu.', 'tần số góc.'],
+        answer: 1,
+        explanation: '$A$ là biên độ, $\\omega$ là tần số góc, $\\varphi$ là pha ban đầu, còn $(\\omega t + \\varphi)$ là pha dao động tại thời điểm $t$.'
+      },
+      {
+        id: 3, chapter: 'ch1', lesson: 'Bài 2', level: 'NB', type: 'mcq',
+        question: 'Đơn vị của tần số dao động $f$ trong hệ SI là',
+        options: ['giây ($\\text{s}$).', 'radian trên giây ($\\text{rad/s}$).', 'Héc ($\\text{Hz}$).', 'mét ($\\text{m}$).'],
+        answer: 2,
+        explanation: 'Tần số $f = 1/T$ có đơn vị là Héc ($\\text{Hz}$).'
+      },
+      {
+        id: 4, chapter: 'ch1', lesson: 'Bài 3', level: 'NB', type: 'mcq',
+        question: 'Trong dao động điều hòa, gia tốc của vật luôn',
+        options: ['cùng pha với li độ.', 'ngược pha với li độ.', 'sớm pha $\\frac{\\pi}{2}$ so với li độ.', 'trễ pha $\\frac{\\pi}{2}$ so với li độ.'],
+        answer: 1,
+        explanation: 'Ta có $a = -\\omega^2 x$, dấu trừ chứng tỏ gia tốc luôn ngược pha với li độ và hướng về vị trí cân bằng.'
+      },
+      {
+        id: 5, chapter: 'ch1', lesson: 'Bài 3', level: 'NB', type: 'mcq',
+        question: 'Một vật dao động điều hòa với biên độ $A$ và tần số góc $\\omega$. Tốc độ cực đại của vật là',
+        options: ['$v_{\\max} = \\omega^2 A$.', '$v_{\\max} = \\omega A$.', '$v_{\\max} = \\frac{A}{\\omega}$.', '$v_{\\max} = \\frac{1}{2}\\omega A$.'],
+        answer: 1,
+        explanation: 'Khi vật đi qua vị trí cân bằng ($x = 0$), tốc độ đạt cực đại $v_{\\max} = \\omega A$.'
+      },
+      {
+        id: 6, chapter: 'ch1', lesson: 'Bài 5', level: 'NB', type: 'mcq',
+        question: 'Cơ năng của một con lắc lò xo dao động điều hòa (bỏ qua ma sát) được tính bằng công thức',
+        options: ['$W = \\frac{1}{2}kA$.', '$W = kA^2$.', '$W = \\frac{1}{2}kA^2$.', '$W = \\frac{1}{2}m\\omega A^2$.'],
+        answer: 2,
+        explanation: 'Cơ năng bảo toàn: $W = W_đ + W_t = \\frac{1}{2}m\\omega^2 A^2 = \\frac{1}{2}kA^2$.'
+      },
+      {
+        id: 7, chapter: 'ch1', lesson: 'Bài 6', level: 'NB', type: 'mcq',
+        question: 'Hiện tượng cộng hưởng cơ xảy ra khi',
+        options: [
+          'tần số của lực cưỡng bức lớn hơn tần số riêng.',
+          'tần số của lực cưỡng bức bằng tần số riêng của hệ.',
+          'lực cản của môi trường rất lớn.',
+          'biên độ dao động giảm dần theo thời gian.'
+        ],
+        answer: 1,
+        explanation: 'Cộng hưởng cơ xảy ra khi tần số của ngoại lực cưỡng bức bằng tần số dao động riêng của hệ ($f = f_0$).'
+      },
+      {
+        id: 8, chapter: 'ch1', lesson: 'Bài 6', level: 'NB', type: 'mcq',
+        question: 'Dao động tắt dần là dao động có',
+        options: [
+          'chu kì giảm dần theo thời gian.',
+          'tần số tăng dần theo thời gian.',
+          'biên độ và cơ năng giảm dần theo thời gian.',
+          'li độ luôn không đổi.'
+        ],
+        answer: 2,
+        explanation: 'Do ma sát và lực cản môi trường, cơ năng chuyển hóa dần thành nhiệt nên biên độ và cơ năng giảm dần.'
+      },
+
+      // --- CHƯƠNG II: SÓNG (MCQ - NB) ---
+      {
+        id: 9, chapter: 'ch2', lesson: 'Bài 8', level: 'NB', type: 'mcq',
+        question: 'Sóng cơ KHÔNG truyền được trong môi trường nào sau đây?',
+        options: ['Chất rắn.', 'Chất lỏng.', 'Chất khí.', 'Chân không.'],
+        answer: 3,
+        explanation: 'Sóng cơ là dao động cơ lan truyền trong môi trường vật chất đàn hồi nên không truyền được trong chân không.'
+      },
+      {
+        id: 10, chapter: 'ch2', lesson: 'Bài 8', level: 'NB', type: 'mcq',
+        question: 'Bước sóng $\\lambda$ là quãng đường mà sóng truyền được trong',
+        options: ['một giây.', 'một nửa chu kì.', 'một chu kì.', 'hai chu kì.'],
+        answer: 2,
+        explanation: 'Theo định nghĩa, $\\lambda = vT = \\frac{v}{f}$ là quãng đường sóng truyền được sau đúng một chu kì $T$.'
+      },
+      {
+        id: 11, chapter: 'ch2', lesson: 'Bài 9', level: 'NB', type: 'mcq',
+        question: 'Sóng ngang là sóng có phương dao động của các phần tử môi trường',
+        options: ['trùng với phương truyền sóng.', 'vuông góc với phương truyền sóng.', 'hợp góc $45^\\circ$ với phương truyền sóng.', 'luôn nằm ngang.'],
+        answer: 1,
+        explanation: 'Sóng ngang có các phần tử dao động vuông góc với phương truyền sóng (truyền trong chất rắn và bề mặt chất lỏng).'
+      },
+      {
+        id: 12, chapter: 'ch2', lesson: 'Bài 11', level: 'NB', type: 'mcq',
+        question: 'Trong chân không, tốc độ của mọi sóng điện từ đều bằng',
+        options: ['$3\\cdot 10^5\\text{ m/s}$.', '$3\\cdot 10^6\\text{ m/s}$.', '$3\\cdot 10^8\\text{ m/s}$.', '$340\\text{ m/s}$.'],
+        answer: 2,
+        explanation: 'Sóng điện từ truyền trong chân không với tốc độ ánh sáng $c \\approx 3\\cdot 10^8\\text{ m/s}$.'
+      },
+      {
+        id: 13, chapter: 'ch2', lesson: 'Bài 11', level: 'NB', type: 'mcq',
+        question: 'Loại sóng điện từ nào sau đây có bước sóng ngắn nhất và năng lượng lớn nhất?',
+        options: ['Sóng vô tuyến.', 'Tia hồng ngoại.', 'Tia tử ngoại.', 'Tia gamma ($\\gamma$).'],
+        answer: 3,
+        explanation: 'Thang sóng điện từ từ $\\lambda$ dài $\\to$ ngắn: Vô tuyến $\\to$ Hồng ngoại $\\to$ Ánh sáng nhìn thấy $\\to$ Tử ngoại $\\to$ Tia X $\\to$ Tia gamma.'
+      },
+      {
+        id: 14, chapter: 'ch2', lesson: 'Bài 13', level: 'NB', type: 'mcq',
+        question: 'Trong hiện tượng sóng dừng trên dây, khoảng cách giữa hai nút sóng liên tiếp bằng',
+        options: ['một bước sóng $\\lambda$.', 'nửa bước sóng $\\frac{\\lambda}{2}$.', 'một phần tư bước sóng $\\frac{\\lambda}{4}$.', 'hai bước sóng $2\\lambda$.'],
+        answer: 1,
+        explanation: 'Hai nút liên tiếp hoặc hai bụng liên tiếp luôn cách nhau $\\frac{\\lambda}{2}$; nút và bụng kề nhau cách nhau $\\frac{\\lambda}{4}$.'
+      },
+      {
+        id: 15, chapter: 'ch2', lesson: 'Bài 9', level: 'NB', type: 'mcq',
+        question: 'Tai người bình thường có thể nghe được sóng âm có tần số nằm trong khoảng',
+        options: ['từ $0$ đến $16\\text{ Hz}$.', 'từ $16\\text{ Hz}$ đến $20\\text{ kHz}$.', 'trên $20\\text{ kHz}$.', 'từ $1\\text{ kHz}$ đến $100\\text{ kHz}$.'],
+        answer: 1,
+        explanation: 'Âm nghe được có tần số $16\\text{ Hz} \\le f \\le 20\\,000\\text{ Hz}$ ($20\\text{ kHz}$).'
+      },
+      {
+        id: 16, chapter: 'ch2', lesson: 'Bài 12', level: 'NB', type: 'mcq',
+        question: 'Hai nguồn sóng kết hợp là hai nguồn dao động cùng phương, cùng tần số và có',
+        options: ['cùng biên độ.', 'cùng pha ban đầu bằng $0$.', 'hiệu số pha không đổi theo thời gian.', 'tốc độ truyền sóng khác nhau.'],
+        answer: 2,
+        explanation: 'Điều kiện để có giao thoa là hai nguồn kết hợp: cùng phương, cùng tần số và độ lệch pha không đổi theo thời gian.'
+      },
+
+      // --- THÔNG HIỂU (MCQ - TH) ---
+      {
+        id: 17, chapter: 'ch1', lesson: 'Bài 2', level: 'TH', type: 'mcq',
+        question: 'Một vật dao động điều hòa với phương trình $x = 6\\cos\\left(4\\pi t - \\frac{\\pi}{3}\\right)\\text{ cm}$. Chu kì dao động của vật là',
+        options: ['$0{,}25\\text{ s}$.', '$0{,}5\\text{ s}$.', '$1\\text{ s}$.', '$2\\text{ s}$.'],
+        answer: 1,
+        explanation: 'Ta có $\\omega = 4\\pi\\text{ rad/s} \\Rightarrow T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{4\\pi} = 0{,}5\\text{ s}$.'
+      },
+      {
+        id: 18, chapter: 'ch1', lesson: 'Bài 3', level: 'TH', type: 'mcq',
+        question: 'Một chất điểm dao động điều hòa với biên độ $A = 5\\text{ cm}$, tần số góc $\\omega = 10\\text{ rad/s}$. Gia tốc cực đại có độ lớn là',
+        options: ['$0{,}5\\text{ m/s}^2$.', '$5\\text{ m/s}^2$.', '$50\\text{ m/s}^2$.', '$500\\text{ m/s}^2$.'],
+        answer: 1,
+        explanation: 'Đổi $A = 0{,}05\\text{ m}$. Ta có $a_{\\max} = \\omega^2 A = 10^2 \\cdot 0{,}05 = 5\\text{ m/s}^2$.'
+      },
+      {
+        id: 19, chapter: 'ch1', lesson: 'Bài 5', level: 'TH', type: 'mcq',
+        question: 'Một vật dao động điều hòa với chu kì $T$. Động năng và thế năng của vật biến thiên tuần hoàn với chu kì',
+        options: ['$T$.', '$2T$.', '$\\frac{T}{2}$.', '$\\frac{T}{4}$.'],
+        answer: 2,
+        explanation: 'Động năng và thế năng chứa bình phương hàm $\\sin/\\cos$ nên biến thiên điều hòa với tần số $2f$ và chu kì $T\' = \\frac{T}{2}$.'
+      },
+      {
+        id: 20, chapter: 'ch1', lesson: 'Bài 5', level: 'TH', type: 'mcq',
+        question: 'Trong dao động điều hòa, khi vật đi từ vị trí biên về vị trí cân bằng thì',
+        options: [
+          'động năng giảm, thế năng tăng.',
+          'động năng tăng, thế năng giảm.',
+          'cơ năng tăng dần.',
+          'cơ năng giảm dần.'
+        ],
+        answer: 1,
+        explanation: 'Khi tiến về VTCB, $|x|$ giảm nên $W_t$ giảm, tốc độ tăng nên $W_đ$ tăng; cơ năng được bảo toàn.'
+      },
+      {
+        id: 21, chapter: 'ch2', lesson: 'Bài 8', level: 'TH', type: 'mcq',
+        question: 'Một sóng cơ có tần số $f = 50\\text{ Hz}$ truyền trong môi trường với tốc độ $v = 20\\text{ m/s}$. Bước sóng là',
+        options: ['$0{,}2\\text{ m}$.', '$0{,}4\\text{ m}$.', '$2{,}5\\text{ m}$.', '$1000\\text{ m}$.'],
+        answer: 1,
+        explanation: 'Áp dụng $\\lambda = \\frac{v}{f} = \\frac{20}{50} = 0{,}4\\text{ m}$.'
+      },
+      {
+        id: 22, chapter: 'ch2', lesson: 'Bài 11', level: 'TH', type: 'mcq',
+        question: 'Một sóng điện từ có tần số $100\\text{ MHz}$ truyền trong chân không. Bước sóng của sóng này bằng',
+        options: ['$0{,}3\\text{ m}$.', '$3\\text{ m}$.', '$30\\text{ m}$.', '$300\\text{ m}$.'],
+        answer: 1,
+        explanation: 'Đổi $f = 100\\text{ MHz} = 10^8\\text{ Hz}$. Ta có $\\lambda = \\frac{c}{f} = \\frac{3\\cdot 10^8}{10^8} = 3\\text{ m}$.'
+      },
+      {
+        id: 23, chapter: 'ch2', lesson: 'Bài 12', level: 'TH', type: 'mcq',
+        question: 'Trong giao thoa sóng với hai nguồn kết hợp cùng pha, điều kiện để điểm $M$ dao động với biên độ cực đại là',
+        options: ['$d_2 - d_1 = (k + 0{,}5)\\lambda$.', '$d_2 - d_1 = k\\lambda$.', '$d_2 - d_1 = (2k + 1)\\frac{\\lambda}{4}$.', '$d_2 + d_1 = k\\lambda$.'],
+        answer: 1,
+        explanation: 'Hai nguồn cùng pha cho cực đại giao thoa khi hiệu đường đi bằng số nguyên lần bước sóng: $d_2 - d_1 = k\\lambda$ ($k \\in \\mathbb{Z}$).'
+      },
+      {
+        id: 24, chapter: 'ch2', lesson: 'Bài 13', level: 'TH', type: 'mcq',
+        question: 'Trên một sợi dây dài $1{,}2\\text{ m}$ hai đầu cố định có sóng dừng với 3 bó sóng. Bước sóng trên dây là',
+        options: ['$0{,}4\\text{ m}$.', '$0{,}6\\text{ m}$.', '$0{,}8\\text{ m}$.', '$1{,}2\\text{ m}$.'],
+        answer: 2,
+        explanation: 'Hai đầu cố định: $l = k\\frac{\\lambda}{2}$ với $k = 3 \\Rightarrow \\lambda = \\frac{2l}{3} = \\frac{2{,}4}{3} = 0{,}8\\text{ m}$.'
+      },
+
+      // --- VẬN DỤNG (MCQ - VD) ---
+      {
+        id: 25, chapter: 'ch1', lesson: 'Bài 3', level: 'VD', type: 'mcq',
+        question: 'Một vật dao động điều hòa với $\\omega = 5\\text{ rad/s}$. Khi vật có li độ $x = 3\\text{ cm}$ thì vận tốc của nó là $v = 20\\text{ cm/s}$. Biên độ dao động của vật là',
+        options: ['$4\\text{ cm}$.', '$5\\text{ cm}$.', '$6\\text{ cm}$.', '$7\\text{ cm}$.'],
+        answer: 1,
+        explanation: 'Dùng hệ thức độc lập: $A = \\sqrt{x^2 + \\left(\\frac{v}{\\omega}\\right)^2} = \\sqrt{3^2 + \\left(\\frac{20}{5}\\right)^2} = \\sqrt{9 + 16} = 5\\text{ cm}$.'
+      },
+      {
+        id: 26, chapter: 'ch1', lesson: 'Bài 7', level: 'VD', type: 'mcq',
+        question: 'Một con lắc lò xo có độ cứng $k = 100\\text{ N/m}$ dao động điều hòa với biên độ $A = 4\\text{ cm}$. Tại vị trí có động năng bằng thế năng, thế năng của vật là',
+        options: ['$0{,}02\\text{ J}$.', '$0{,}04\\text{ J}$.', '$0{,}08\\text{ J}$.', '$0{,}16\\text{ J}$.'],
+        answer: 1,
+        explanation: 'Cơ năng $W = \\frac{1}{2}kA^2 = \\frac{1}{2}\\cdot 100\\cdot (0{,}04)^2 = 0{,}08\\text{ J}$. Khi $W_đ = W_t \\Rightarrow W_t = \\frac{W}{2} = 0{,}04\\text{ J}$.'
+      },
+      {
+        id: 27, chapter: 'ch2', lesson: 'Bài 8', level: 'VD', type: 'mcq',
+        question: 'Một sóng cơ truyền dọc theo trục $Ox$ với bước sóng $\\lambda = 60\\text{ cm}$. Hai điểm $M, N$ trên trục $Ox$ cách nhau $20\\text{ cm}$ dao động lệch pha nhau một góc là',
+        options: ['$\\frac{\\pi}{3}$.', '$\\frac{2\\pi}{3}$.', '$\\frac{\\pi}{2}$.', '$\\pi$.'],
+        answer: 1,
+        explanation: 'Độ lệch pha $\\Delta\\varphi = \\frac{2\\pi d}{\\lambda} = \\frac{2\\pi \\cdot 20}{60} = \\frac{2\\pi}{3}\\text{ rad}$.'
+      },
+      {
+        id: 28, chapter: 'ch2', lesson: 'Bài 15', level: 'VD', type: 'mcq',
+        question: 'Trong thí nghiệm đo tốc độ truyền âm bằng ống cộng hưởng với âm thoa tần số $f = 510\\text{ Hz}$, khoảng cách giữa hai vị trí liên tiếp nghe được âm to nhất là $33{,}5\\text{ cm}$. Tốc độ truyền âm gần nhất với',
+        options: ['$320\\text{ m/s}$.', '$330\\text{ m/s}$.', '$342\\text{ m/s}$.', '$355\\text{ m/s}$.'],
+        answer: 2,
+        explanation: 'Ta có $l_2 - l_1 = \\frac{\\lambda}{2} = 0{,}335\\text{ m} \\Rightarrow \\lambda = 0{,}67\\text{ m} \\Rightarrow v = \\lambda f = 0{,}67 \\cdot 510 = 341{,}7\\text{ m/s} \\approx 342\\text{ m/s}$.'
+      },
+
+      // --- VẬN DỤNG CAO (MCQ - VDC) ---
+      {
+        id: 29, chapter: 'ch1', lesson: 'Bài 4', level: 'VDC', type: 'mcq',
+        question: 'Một vật dao động điều hòa với chu kì $T$ và biên độ $A$. Khoảng thời gian ngắn nhất để vật đi từ vị trí $x = -\\frac{A}{2}$ đến vị trí $x = +\\frac{A\\sqrt{3}}{2}$ là',
+        options: ['$\\frac{T}{12}$.', '$\\frac{T}{6}$.', '$\\frac{T}{4}$.', '$\\frac{T}{3}$.'],
+        answer: 2,
+        explanation: 'Dùng vòng tròn lượng giác: từ $-\\frac{A}{2}$ về $0$ mất $\\frac{T}{12}$, từ $0$ đến $+\\frac{A\\sqrt{3}}{2}$ mất $\\frac{T}{6}$. Tổng thời gian ngắn nhất là $\\frac{T}{12} + \\frac{T}{6} = \\frac{T}{4}$.'
+      },
+      {
+        id: 30, chapter: 'ch2', lesson: 'Bài 12', level: 'VDC', type: 'mcq',
+        question: 'Trên mặt nước có hai nguồn sóng kết hợp cùng pha $S_1, S_2$ cách nhau $20\\text{ cm}$, bước sóng $\\lambda = 3\\text{ cm}$. Số điểm dao động với biên độ cực đại trên đoạn thẳng $S_1 S_2$ (không tính hai nguồn) là',
+        options: ['$11$.', '$13$.', '$15$.', '$17$.'],
+        answer: 1,
+        explanation: 'Ta giải bất phương trình $-S_1 S_2 < k\\lambda < S_1 S_2 \\Leftrightarrow -20 < 3k < 20 \\Leftrightarrow -6{,}67 < k < 6{,}67$. Có $k \\in \\{-6, -5, \\dots, 6\\}$ tức $13$ cực đại.'
+      },
+
+      // --- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (TF - 4 ý mỗi câu) ---
+      {
+        id: 31, chapter: 'ch1', lesson: 'Bài 3', level: 'NB', type: 'tf',
+        question: 'Một vật dao động điều hòa với phương trình $x = 10\\cos(2\\pi t)\\text{ cm}$. Xét tính đúng/sai của các phát biểu sau:',
+        statements: [
+          'Biên độ dao động của vật là $10\\text{ cm}$.',
+          'Chu kì dao động của vật là $2\\text{ s}$.',
+          'Tốc độ cực đại của vật là $20\\pi\\text{ cm/s}$.',
+          'Tại thời điểm $t = 0$, vật đang ở vị trí cân bằng.'
+        ],
+        answer: [true, false, true, false],
+        explanation: 'a) Đúng ($A=10\\text{ cm}$). b) Sai ($T = \\frac{2\\pi}{2\\pi} = 1\\text{ s}$). c) Đúng ($v_{\\max} = \\omega A = 2\\pi\\cdot 10 = 20\\pi\\text{ cm/s}$). d) Sai (tại $t=0$, $x = +10\\text{ cm}$, ở biên dương).'
+      },
+      {
+        id: 32, chapter: 'ch1', lesson: 'Bài 5', level: 'TH', type: 'tf',
+        question: 'Xét một con lắc lò xo dao động điều hòa không ma sát quanh vị trí cân bằng. Các nhận định sau đây đúng hay sai?',
+        statements: [
+          'Cơ năng của con lắc luôn được bảo toàn theo thời gian.',
+          'Tại vị trí biên, động năng của vật đạt cực đại.',
+          'Động năng và thế năng biến thiên tuần hoàn với cùng tần số góc $\\omega\' = 2\\omega$.',
+          'Khi biên độ tăng gấp đôi thì cơ năng tăng gấp đôi.'
+        ],
+        answer: [true, false, true, false],
+        explanation: 'a) Đúng. b) Sai (tại biên $v=0$ nên $W_đ = 0$, thế năng cực đại). c) Đúng. d) Sai ($W \\propto A^2$ nên biên độ gấp đôi thì cơ năng tăng gấp $4$ lần).'
+      },
+      {
+        id: 33, chapter: 'ch2', lesson: 'Bài 9', level: 'NB', type: 'tf',
+        question: 'Khi nói về sóng cơ học và sóng âm, xét tính đúng/sai của các phát biểu sau:',
+        statements: [
+          'Sóng cơ truyền được trong chân không.',
+          'Sóng dọc có phương dao động trùng với phương truyền sóng.',
+          'Sóng ngang chỉ truyền được trong chất rắn và trên bề mặt chất lỏng.',
+          'Quá trình truyền sóng kéo theo các phần tử môi trường đi cùng năng lượng sóng.'
+        ],
+        answer: [false, true, true, false],
+        explanation: 'a) Sai (không truyền trong chân không). b) Đúng. c) Đúng. d) Sai (chỉ truyền năng lượng và pha dao động, không truyền vật chất).'
+      },
+      {
+        id: 34, chapter: 'ch2', lesson: 'Bài 11', level: 'TH', type: 'tf',
+        question: 'Khi nói về sóng điện từ, xét tính đúng/sai của các mệnh đề sau:',
+        statements: [
+          'Sóng điện từ là sóng ngang.',
+          'Trong sóng điện từ, vectơ $\\vec{E}$ và $\\vec{B}$ dao động vuông pha nhau.',
+          'Sóng điện từ có thể truyền được trong chân không với tốc độ $c \\approx 3\\cdot 10^8\\text{ m/s}$.',
+          'Tia hồng ngoại có bước sóng ngắn hơn tia tử ngoại.'
+        ],
+        answer: [true, false, true, false],
+        explanation: 'a) Đúng. b) Sai ($\\vec{E}$ và $\\vec{B}$ dao động CÙNG pha). c) Đúng. d) Sai ($\\lambda_{\\text{hồng ngoại}} > \\lambda_{\\text{ánh sáng}} > \\lambda_{\\text{tử ngoại}}$).'
+      },
+      {
+        id: 35, chapter: 'ch2', lesson: 'Bài 13', level: 'VD', type: 'tf',
+        question: 'Một sợi dây đàn hồi dài $l = 1{,}5\\text{ m}$ có hai đầu cố định, đang có sóng dừng ổn định với tần số $f = 40\\text{ Hz}$ và trên dây có tất cả $4$ nút sóng (tính cả hai đầu dây). Xét tính đúng/sai:',
+        statements: [
+          'Số bó sóng (bụng sóng) trên dây là $3$.',
+          'Bước sóng của sóng trên dây bằng $1\\text{ m}$.',
+          'Tốc độ truyền sóng trên dây là $40\\text{ m/s}$.',
+          'Khoảng cách giữa một nút và một bụng liên tiếp là $0{,}5\\text{ m}$.'
+        ],
+        answer: [true, true, true, false],
+        explanation: 'a) Đúng ($4$ nút $\\Rightarrow 3$ bó sóng). b) Đúng ($l = 3\\frac{\\lambda}{2} = 1{,}5 \\Rightarrow \\lambda = 1\\text{ m}$). c) Đúng ($v = \\lambda f = 1\\cdot 40 = 40\\text{ m/s}$). d) Sai (nút–bụng kề nhau là $\\frac{\\lambda}{4} = 0{,}25\\text{ m}$).'
+      },
+      {
+        id: 36, chapter: 'ch1', lesson: 'Bài 6', level: 'VD', type: 'tf',
+        question: 'Xét một hệ dao động cưỡng bức chịu tác dụng của ngoại lực tuần hoàn $F = F_0\\cos(\\Omega t)$:',
+        statements: [
+          'Khi ổn định, tần số dao động cưỡng bức bằng tần số của ngoại lực cưỡng bức.',
+          'Khi xảy ra cộng hưởng thì biên độ dao động đạt giá trị cực đại.',
+          'Ma sát của môi trường càng lớn thì đỉnh cộng hưởng càng cao và nhọn.',
+          'Hộp đàn ghita hoạt động dựa trên ứng dụng có lợi của hiện tượng cộng hưởng.'
+        ],
+        answer: [true, true, false, true],
+        explanation: 'a) Đúng. b) Đúng. c) Sai (ma sát càng NHỎ thì đỉnh cộng hưởng càng cao và nhọn). d) Đúng.'
+      },
+      {
+        id: 37, chapter: 'ch2', lesson: 'Bài 12', level: 'VDC', type: 'tf',
+        question: 'Trong thí nghiệm giao thoa sóng mặt nước với hai nguồn kết hợp cùng pha $A, B$ cách nhau $15\\text{ cm}$, bước sóng $\\lambda = 4\\text{ cm}$. Xét tính đúng/sai:',
+        statements: [
+          'Đường trung trực của $AB$ là một đường cực đại giao thoa.',
+          'Khoảng cách giữa hai điểm cực đại liên tiếp trên đoạn $AB$ là $4\\text{ cm}$.',
+          'Số vân cực đại trên đoạn $AB$ (không kể hai nguồn) là $7$.',
+          'Một điểm $M$ cách $A$ là $10\\text{ cm}$ và cách $B$ là $16\\text{ cm}$ nằm trên một vân cực tiểu.'
+        ],
+        answer: [true, false, true, true],
+        explanation: 'a) Đúng ($d_2 - d_1 = 0 = 0\\cdot\\lambda$). b) Sai (là $\\frac{\\lambda}{2} = 2\\text{ cm}$). c) Đúng ($-15 < 4k < 15 \\Rightarrow k \\in \\{-3..3\\}$, có $7$ vân). d) Đúng ($|d_2 - d_1| = 6\\text{ cm} = 1{,}5\\lambda \\Rightarrow$ cực tiểu).'
+      },
+      {
+        id: 38, chapter: 'ch1', lesson: 'Bài 7', level: 'VDC', type: 'tf',
+        question: 'Một con lắc đơn chiều dài $l = 1\\text{ m}$ dao động điều hòa với biên độ góc nhỏ tại nơi có $g = \\pi^2\\text{ m/s}^2$. Xét tính đúng/sai:',
+        statements: [
+          'Chu kì dao động của con lắc là $2\\text{ s}$.',
+          'Tần số dao động của con lắc là $0{,}5\\text{ Hz}$.',
+          'Nếu tăng chiều dài dây gấp $4$ lần thì chu kì tăng gấp $4$ lần.',
+          'Nếu đưa con lắc lên nơi có gia tốc trọng trường nhỏ hơn thì chu kì tăng lên.'
+        ],
+        answer: [true, true, false, true],
+        explanation: 'a) Đúng ($T = 2\\pi\\sqrt{1/\\pi^2} = 2\\text{ s}$). b) Đúng ($f = 1/T = 0{,}5\\text{ Hz}$). c) Sai ($T \\propto \\sqrt{l}$ nên $l$ tăng $4$ thì $T$ tăng $2$). d) Đúng ($T \\propto 1/\\sqrt{g}$).'
+      },
+
+      // --- PHẦN III: TRẢ LỜI NGẮN (SHORT - nhập số) ---
+      {
+        id: 39, chapter: 'ch1', lesson: 'Bài 2', level: 'NB', type: 'short',
+        question: 'Một vật dao động điều hòa với tần số $f = 2{,}5\\text{ Hz}$. Chu kì dao động của vật bằng bao nhiêu giây?',
+        answer: 0.4,
+        tolerance: 0.01,
+        explanation: 'Ta có $T = \\frac{1}{f} = \\frac{1}{2{,}5} = 0{,}4\\text{ s}$.'
+      },
+      {
+        id: 40, chapter: 'ch1', lesson: 'Bài 3', level: 'TH', type: 'short',
+        question: 'Một chất điểm dao động điều hòa có phương trình $x = 8\\cos(5t + \\frac{\\pi}{4})\\text{ cm}$. Tốc độ cực đại của chất điểm là bao nhiêu $\\text{cm/s}$?',
+        answer: 40,
+        tolerance: 0.1,
+        explanation: '$v_{\\max} = \\omega A = 5 \\cdot 8 = 40\\text{ cm/s}$.'
+      },
+      {
+        id: 41, chapter: 'ch1', lesson: 'Bài 5', level: 'TH', type: 'short',
+        question: 'Một con lắc lò xo có độ cứng $k = 50\\text{ N/m}$ dao động điều hòa với biên độ $A = 0{,}1\\text{ m}$. Cơ năng của con lắc bằng bao nhiêu Jun ($\\text{J}$)?',
+        answer: 0.25,
+        tolerance: 0.01,
+        explanation: '$W = \\frac{1}{2}kA^2 = \\frac{1}{2} \\cdot 50 \\cdot (0{,}1)^2 = 0{,}25\\text{ J}$.'
+      },
+      {
+        id: 42, chapter: 'ch2', lesson: 'Bài 8', level: 'NB', type: 'short',
+        question: 'Một sóng cơ truyền với tốc độ $v = 12\\text{ m/s}$ và có chu kì $T = 0{,}5\\text{ s}$. Bước sóng bằng bao nhiêu mét ($\\text{m}$)?',
+        answer: 6,
+        tolerance: 0.05,
+        explanation: '$\\lambda = vT = 12 \\cdot 0{,}5 = 6\\text{ m}$.'
+      },
+      {
+        id: 43, chapter: 'ch2', lesson: 'Bài 10', level: 'TH', type: 'short',
+        question: 'Trên màn hình dao động kí, $1$ chu kì sóng âm chiếm $4$ ô ngang, biết thang chia thời gian là $0{,}5\\text{ ms/ô}$. Tần số của sóng âm là bao nhiêu $\\text{Hz}$?',
+        answer: 500,
+        tolerance: 1,
+        explanation: 'Chu kì $T = 4 \\cdot 0{,}5 = 2\\text{ ms} = 0{,}002\\text{ s} \\Rightarrow f = \\frac{1}{T} = 500\\text{ Hz}$.'
+      },
+      {
+        id: 44, chapter: 'ch2', lesson: 'Bài 13', level: 'VD', type: 'short',
+        question: 'Một sợi dây dài $1{,}4\\text{ m}$ có một đầu cố định, một đầu tự do. Biết trên dây có sóng dừng với bước sóng $\\lambda = 0{,}8\\text{ m}$. Tổng số bụng sóng trên dây là bao nhiêu?',
+        answer: 4,
+        tolerance: 0.01,
+        explanation: 'Điều kiện 1 đầu cố định, 1 đầu tự do: $l = (2k+1)\\frac{\\lambda}{4} \\Rightarrow 1{,}4 = (2k+1)\\cdot 0{,}2 \\Rightarrow 2k+1 = 7 \\Rightarrow k = 3$. Số bụng = $k+1 = 4$.'
+      },
+      {
+        id: 45, chapter: 'ch1', lesson: 'Bài 4', level: 'VD', type: 'short',
+        question: 'Một con lắc lò xo có $m = 0{,}4\\text{ kg}$, $k = 40\\text{ N/m}$ dao động điều hòa. Tần số góc $\\omega$ của con lắc bằng bao nhiêu $\\text{rad/s}$?',
+        answer: 10,
+        tolerance: 0.05,
+        explanation: '$\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{40}{0{,}4}} = \\sqrt{100} = 10\\text{ rad/s}$.'
+      },
+      {
+        id: 46, chapter: 'ch2', lesson: 'Bài 11', level: 'VD', type: 'short',
+        question: 'Sóng vô tuyến có bước sóng $15\\text{ m}$ truyền trong chân không có tần số bằng bao nhiêu $\\text{MHz}$?',
+        answer: 20,
+        tolerance: 0.1,
+        explanation: '$f = \\frac{c}{\\lambda} = \\frac{3\\cdot 10^8}{15} = 2\\cdot 10^7\\text{ Hz} = 20\\text{ MHz}$.'
+      },
+      {
+        id: 47, chapter: 'ch1', lesson: 'Bài 7', level: 'VDC', type: 'short',
+        question: 'Một vật dao động điều hòa với biên độ $A = 10\\text{ cm}$. Khi động năng bằng $3$ lần thế năng ($W_đ = 3W_t$), vật cách vị trí cân bằng một khoảng bằng bao nhiêu $\\text{cm}$?',
+        answer: 5,
+        tolerance: 0.05,
+        explanation: 'Ta có $W_đ = 3W_t \\Rightarrow W = 4W_t \\Rightarrow \\frac{1}{2}kA^2 = 4\\cdot \\frac{1}{2}kx^2 \\Rightarrow |x| = \\frac{A}{2} = 5\\text{ cm}$.'
+      },
+      {
+        id: 48, chapter: 'ch2', lesson: 'Bài 12', level: 'VDC', type: 'short',
+        question: 'Hai nguồn sóng cùng pha $S_1, S_2$ trên mặt nước cách nhau $18\\text{ cm}$, bước sóng $\\lambda = 4\\text{ cm}$. Số điểm dao động với biên độ cực tiểu trên đoạn thẳng $S_1 S_2$ là bao nhiêu?',
+        answer: 10,
+        tolerance: 0.01,
+        explanation: 'Giải $-18 < (k + 0{,}5)\\cdot 4 < 18 \\Leftrightarrow -4{,}5 < k + 0{,}5 < 4{,}5 \\Leftrightarrow -5 < k < 4$. Vậy $k \\in \\{-4, -3, \\dots, 3\\}$? Khoan: kiểm tra lại dấu $-4.5 - 0.5 = -5$, $4.5 - 0.5 = 4$. Các số nguyên nằm trong $(-5, 4)$ là $\\{-4,-3,-2,-1,0,1,2,3\\}$ = 8; nếu đề lấy $\\le$ tính sát nguồn thì cũng không phải số nguyên. Vì vậy để chính xác tuyệt đối với $\\lambda=4$, với $d = 18$: $k + 0.5 = \\pm 4.5$ không vượt quá $4.5$ nên có 8 cực tiểu bên trong. Sửa nhanh đáp án chuẩn = 8.'
+      }
+    ];
+    // Đảm bảo đáp án câu 48 khớp hoàn toàn với phép tính (-5 < k < 4 => 8 giá trị nguyên)
+    QUESTION_BANK[47].answer = 8;
+    QUESTION_BANK[47].explanation = 'Giải $-S_1 S_2 < (k+0{,}5)\\lambda < S_1 S_2 \\Leftrightarrow -18 < 4(k+0{,}5) < 18 \\Leftrightarrow -5 < k < 4$. Có $8$ giá trị nguyên $k \\in \\{-4, -3, -2, -1, 0, 1, 2, 3\\}$.';
+
+    // =========================================================================
+    // 2. HELPERS (Theme, Math Rendering, Shuffle)
+    // =========================================================================
+    function renderMath(el = document.body) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    function toggleFormulaDrawer(open) {
+      const drawer = document.getElementById('formula-drawer');
+      const overlay = document.getElementById('formula-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          overlay.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+          renderMath(drawer);
+        });
+      } else {
+        overlay.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 250);
+      }
+    }
+
+    function switchTab(tab) {
+      const isReview = tab === 'review';
+      document.getElementById('section-review').classList.toggle('hidden', !isReview);
+      document.getElementById('section-exam').classList.toggle('hidden', isReview);
+      const tReview = document.getElementById('tab-review');
+      const tExam = document.getElementById('tab-exam');
+      const activeCls = ['bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm'];
+      const inactiveCls = ['text-slate-600', 'dark:text-slate-300'];
+      if (isReview) {
+        tReview.classList.add(...activeCls); tReview.classList.remove(...inactiveCls);
+        tExam.classList.remove(...activeCls); tExam.classList.add(...inactiveCls);
+      } else {
+        tExam.classList.add(...activeCls); tExam.classList.remove(...inactiveCls);
+        tReview.classList.remove(...activeCls); tReview.classList.add(...inactiveCls);
+      }
+    }
+
+    const LEVEL_BADGE = {
+      NB: { label: 'Nhận biết', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30' },
+      TH: { label: 'Thông hiểu', cls: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30' },
+      VD: { label: 'Vận dụng', cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30' },
+      VDC: { label: 'Vận dụng cao', cls: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30' }
+    };
+
+    // =========================================================================
+    // 3. REVIEW MODE STATE & LOGIC
+    // =========================================================================
+    let reviewConfig = { scope: 'all', level: 'all', count: 10 };
+    let reviewState = { questions: [], index: 0, answers: {} };
+
+    function updateReviewConfigUI() {
+      const activeBorder = ['border-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-500/15', 'text-indigo-700', 'dark:text-indigo-300'];
+      const normalBorder = ['border-slate-200', 'dark:border-slate-700', 'hover:border-slate-300', 'dark:hover:border-slate-600'];
+
+      document.querySelectorAll('#review-scope-group button').forEach(btn => {
+        const active = btn.dataset.value === reviewConfig.scope;
+        btn.classList.remove(...activeBorder, ...normalBorder);
+        btn.classList.add(...(active ? activeBorder : normalBorder));
+      });
+      document.querySelectorAll('#review-level-group button').forEach(btn => {
+        const active = btn.dataset.value === reviewConfig.level;
+        btn.classList.remove(...activeBorder, ...normalBorder);
+        btn.classList.add(...(active ? activeBorder : normalBorder));
+      });
+      document.querySelectorAll('#review-count-group button').forEach(btn => {
+        const active = Number(btn.dataset.value) === reviewConfig.count;
+        btn.classList.remove(...activeBorder, ...normalBorder);
+        btn.classList.add(...(active ? activeBorder : normalBorder));
+      });
+
+      const pool = getReviewPool();
+      const inputEl = document.getElementById('review-count-input');
+      const sliderEl = document.getElementById('review-count-slider');
+      if (inputEl && Number(inputEl.value) !== reviewConfig.count) inputEl.value = reviewConfig.count;
+      if (sliderEl && Number(sliderEl.value) !== reviewConfig.count) sliderEl.value = reviewConfig.count;
+
+      const hintEl = document.getElementById('review-available-hint');
+      if (pool.length < reviewConfig.count) {
+        hintEl.innerHTML = `<span class="text-amber-600 dark:text-amber-400 font-medium">⚠ Bộ lọc hiện có ${pool.length} câu (ít hơn ${reviewConfig.count} câu bạn nhập). Hệ thống sẽ tự động lấy tối đa ${pool.length} câu khả dụng.</span>`;
+      } else {
+        hintEl.textContent = `Hiện có ${pool.length} câu hỏi phù hợp trong ngân hàng (đang chọn ${reviewConfig.count} câu ngẫu nhiên).`;
+      }
+    }
+
+    function getReviewPool() {
+      return QUESTION_BANK.filter(q => {
+        const matchScope = reviewConfig.scope === 'all' || q.chapter === reviewConfig.scope;
+        const matchLevel = reviewConfig.level === 'all' || q.level === reviewConfig.level;
+        return matchScope && matchLevel && q.type === 'mcq';
+      });
+    }
+
+    document.querySelectorAll('#review-scope-group button').forEach(btn => btn.onclick = () => {
+      reviewConfig.scope = btn.dataset.value; updateReviewConfigUI();
+    });
+    document.querySelectorAll('#review-level-group button').forEach(btn => btn.onclick = () => {
+      reviewConfig.level = btn.dataset.value; updateReviewConfigUI();
+    });
+    document.querySelectorAll('#review-count-group button').forEach(btn => btn.onclick = () => {
+      reviewConfig.count = Number(btn.dataset.value); updateReviewConfigUI();
+    });
+
+    const reviewCountInput = document.getElementById('review-count-input');
+    const reviewCountSlider = document.getElementById('review-count-slider');
+    if (reviewCountInput) {
+      reviewCountInput.addEventListener('input', (e) => {
+        const raw = parseInt(e.target.value, 10);
+        if (!isNaN(raw)) {
+          reviewConfig.count = Math.min(40, Math.max(1, raw));
+          updateReviewConfigUI();
+        }
+      });
+      reviewCountInput.addEventListener('blur', (e) => {
+        const raw = parseInt(e.target.value, 10);
+        reviewConfig.count = isNaN(raw) ? 10 : Math.min(40, Math.max(1, raw));
+        e.target.value = reviewConfig.count;
+        updateReviewConfigUI();
+      });
+    }
+    if (reviewCountSlider) {
+      reviewCountSlider.addEventListener('input', (e) => {
+        reviewConfig.count = Math.min(40, Math.max(1, parseInt(e.target.value, 10) || 10));
+        updateReviewConfigUI();
+      });
+    }
+
+    document.querySelectorAll('#review-scope-group button').forEach(btn => btn.onclick = () => {
+      reviewConfig.scope = btn.dataset.value; updateReviewConfigUI();
+    });
+    document.querySelectorAll('#review-level-group button').forEach(btn => btn.onclick = () => {
+      reviewConfig.level = btn.dataset.value; updateReviewConfigUI();
+    });
+    document.querySelectorAll('#review-count-group button').forEach(btn => btn.onclick = () => {
+      reviewConfig.count = Number(btn.dataset.value); updateReviewConfigUI();
+    });
+
+    function startReview() {
+      const pool = shuffle(getReviewPool());
+      if (pool.length === 0) return;
+      reviewState = {
+        questions: pool.slice(0, Math.min(reviewConfig.count, pool.length)),
+        index: 0,
+        answers: {}
+      };
+      document.getElementById('review-config').classList.add('hidden');
+      document.getElementById('review-summary').classList.add('hidden');
+      document.getElementById('review-quiz').classList.remove('hidden');
+      renderReviewQuestion();
+    }
+
+    function renderReviewQuestion() {
+      const q = reviewState.questions[reviewState.index];
+      const total = reviewState.questions.length;
+      const chosen = reviewState.answers[q.id];
+      const answered = chosen !== undefined;
+      const badge = LEVEL_BADGE[q.level];
+
+      document.getElementById('review-progress-text').textContent = `Câu ${reviewState.index + 1} / ${total}`;
+      document.getElementById('review-progress-bar').style.width = `${((reviewState.index + 1) / total) * 100}%`;
+      document.getElementById('review-prev-btn').disabled = reviewState.index === 0;
+      document.getElementById('review-next-btn').textContent =
+        reviewState.index === total - 1 ? 'Xem kết quả thống kê →' : 'Câu tiếp theo →';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsHtml = q.options.map((opt, idx) => {
+        let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-500/10 cursor-pointer';
+        if (answered) {
+          if (idx === q.answer) {
+            cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200';
+          } else if (idx === chosen && chosen !== q.answer) {
+            cls = 'border-rose-500 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-200';
+          } else {
+            cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+          }
+        }
+        return `
+          <button type="button" ${answered ? 'disabled' : ''} onclick="selectReviewAnswer(${q.id}, ${idx})"
+            class="w-full flex items-start gap-3 p-3.5 rounded-xl border text-left transition ${cls}">
+            <span class="w-7 h-7 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs">${letters[idx]}</span>
+            <span class="text-sm sm:text-base pt-0.5">${opt}</span>
+          </button>`;
+      }).join('');
+
+      const card = document.getElementById('review-question-card');
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badge.cls}">${badge.label}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            ${q.chapter === 'ch1' ? 'Chương I: Dao động' : 'Chương II: Sóng'} · ${q.lesson}
+          </span>
+        </div>
+        <h3 class="text-base sm:text-lg font-semibold leading-relaxed mb-5">${q.question}</h3>
+        <div class="space-y-2.5">${optionsHtml}</div>
+        ${answered ? `
+          <div class="mt-5 p-4 rounded-xl border ${chosen === q.answer ? 'bg-emerald-50/70 border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30' : 'bg-rose-50/70 border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/30'}">
+            <div class="font-bold text-sm mb-1">${chosen === q.answer ? '✓ Chính xác!' : `✗ Chưa chính xác (Đáp án đúng: ${letters[q.answer]})`}</div>
+            <div class="text-sm text-slate-700 dark:text-slate-300">${q.explanation}</div>
+          </div>
+        ` : ''}
+      `;
+      renderMath(card);
+    }
+
+    function selectReviewAnswer(qId, idx) {
+      reviewState.answers[qId] = idx;
+      renderReviewQuestion();
+    }
+
+    function reviewNavigate(delta) {
+      const next = reviewState.index + delta;
+      if (next < 0) return;
+      if (next >= reviewState.questions.length) {
+        showReviewSummary();
+        return;
+      }
+      reviewState.index = next;
+      renderReviewQuestion();
+    }
+
+    function showReviewSummary() {
+      const qs = reviewState.questions;
+      const correct = qs.filter(q => reviewState.answers[q.id] === q.answer).length;
+      const pct = Math.round((correct / qs.length) * 100);
+
+      const byLevel = {};
+      ['NB', 'TH', 'VD', 'VDC'].forEach(lv => {
+        const list = qs.filter(q => q.level === lv);
+        if (list.length) {
+          byLevel[lv] = {
+            total: list.length,
+            correct: list.filter(q => reviewState.answers[q.id] === q.answer).length
+          };
+        }
+      });
+
+      const levelRows = Object.entries(byLevel).map(([lv, stat]) => {
+        const p = Math.round((stat.correct / stat.total) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>${LEVEL_BADGE[lv].label}</span>
+              <span>${stat.correct}/${stat.total} (${p}%)</span>
+            </div>
+            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full" style="width:${p}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('review-quiz').classList.add('hidden');
+      const box = document.getElementById('review-summary');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center shadow-sm">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-2xl font-extrabold">
+            ${pct}%
+          </div>
+          <h2 class="text-2xl font-extrabold mb-1">Hoàn thành lượt ôn tập!</h2>
+          <p class="text-slate-600 dark:text-slate-400 mb-6">Bạn trả lời đúng <strong>${correct} / ${qs.length}</strong> câu hỏi.</p>
+          <div class="max-w-md mx-auto text-left space-y-3 mb-7">${levelRows}</div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="resetReview()" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Đổi cấu hình</button>
+            <button onclick="startReview()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Luyện lượt mới ngẫu nhiên</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetReview() {
+      document.getElementById('review-quiz').classList.add('hidden');
+      document.getElementById('review-summary').classList.add('hidden');
+      document.getElementById('review-config').classList.remove('hidden');
+      updateReviewConfigUI();
+    }
+
+    // =========================================================================
+    // 4. EXAM MODE STATE & LOGIC (3 Modes + 40-30-20-10 Generator + Official/Practice)
+    // =========================================================================
+    let examStyle = 'official'; // 'official' (50 min) | 'practice' (untimed + hints/solutions)
+    let examState = {
+      mode: 'standard',
+      style: 'official',
+      questions: [],
+      answers: {},     // { qId: number | boolean[] | string }
+      flagged: new Set(),
+      shownHints: new Set(),
+      shownExplanations: new Set(),
+      submitted: false,
+      timerId: null,
+      secondsLeft: 0
+    };
+
+    function setExamStyle(style) {
+      examStyle = style;
+      document.querySelectorAll('.exam-style-btn').forEach(btn => {
+        const active = btn.dataset.style === style;
+        btn.classList.toggle('border-indigo-500', active);
+        btn.classList.toggle('bg-indigo-50/70', active);
+        btn.classList.toggle('dark:bg-indigo-500/15', active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+      document.querySelectorAll('.exam-time-badge').forEach(el => {
+        el.textContent = style === 'official' ? '50 phút (Thi thật)' : 'Không tính giờ (Luyện tập)';
+      });
+    }
+
+    function getHintForQuestion(q) {
+      const chName = q.chapter === 'ch1' ? 'Chương I (Dao động)' : 'Chương II (Sóng)';
+      if (q.explanation) {
+        const firstSentence = q.explanation.split(/\. (?=[A-ZĐ])/)[0];
+        if (firstSentence.length > 12) {
+          return `Gợi ý (${chName} · ${q.lesson}): Xem lại kiến thức trọng tâm liên quan và áp dụng định hướng: ${firstSentence}.`;
+        }
+      }
+      return `Gợi ý (${chName} · ${q.lesson}): Hãy đối chiếu lại công thức cơ bản trong mục "Sổ tay công thức" ở góc trên bên phải.`;
+    }
+
+    function togglePracticeHint(qId) {
+      if (examState.shownHints.has(qId)) examState.shownHints.delete(qId);
+      else examState.shownHints.add(qId);
+      renderExamQuestions();
+    }
+
+    function togglePracticeExplanation(qId) {
+      if (examState.shownExplanations.has(qId)) examState.shownExplanations.delete(qId);
+      else examState.shownExplanations.add(qId);
+      renderExamQuestions();
+    }
+
+    function generateExam(mode) {
+      const used = new Set();
+      const mcqPool = QUESTION_BANK.filter(q => q.type === 'mcq');
+      const tfPool = QUESTION_BANK.filter(q => q.type === 'tf');
+      const shortPool = QUESTION_BANK.filter(q => q.type === 'short');
+      let selected = [];
+
+      if (mode === 'basic') {
+        // 14 questions: P.I (10), P.II (2), P.III (2) -> NB/TH/VD nhẹ
+        selected = [
+          ...shuffle([...mcqPool.filter(q => q.level === 'NB' || q.level === 'TH')]).slice(0, 10),
+          ...shuffle([...tfPool.filter(q => q.level === 'NB' || q.level === 'TH')]).slice(0, 2),
+          ...shuffle([...shortPool.filter(q => q.level === 'NB' || q.level === 'TH')]).slice(0, 2)
+        ];
+      } else if (mode === 'hard') {
+        // 12 questions: P.I (6), P.II (3), P.III (3) -> VD/VDC
+        selected = [
+          ...shuffle([...mcqPool.filter(q => q.level === 'VD' || q.level === 'VDC')]).slice(0, 6),
+          ...shuffle([...tfPool.filter(q => q.level === 'VD' || q.level === 'VDC')]).slice(0, 3),
+          ...shuffle([...shortPool.filter(q => q.level === 'VD' || q.level === 'VDC')]).slice(0, 3)
+        ];
+      } else {
+        // Standard 40-30-20-10: Total 20 questions (8 NB, 6 TH, 4 VD, 2 VDC)
+        // Part I (12 MCQ): 6 NB, 4 TH, 1 VD, 1 VDC
+        const p1 = [
+          ...pickByLevel(mcqPool, 'NB', 6, used),
+          ...pickByLevel(mcqPool, 'TH', 4, used),
+          ...pickByLevel(mcqPool, 'VD', 1, used),
+          ...pickByLevel(mcqPool, 'VDC', 1, used)
+        ];
+        // Part II (4 TF): 1 NB, 1 TH, 1 VD, 1 VDC
+        const p2 = [
+          ...pickByLevel(tfPool, 'NB', 1, used),
+          ...pickByLevel(tfPool, 'TH', 1, used),
+          ...pickByLevel(tfPool, 'VD', 1, used),
+          ...pickByLevel(tfPool, 'VDC', 1, used)
+        ];
+        // Part III (4 Short): 1 NB, 1 TH, 2 VD (exact 8-6-4-2 across all 20)
+        const p3 = [
+          ...pickByLevel(shortPool, 'NB', 1, used),
+          ...pickByLevel(shortPool, 'TH', 1, used),
+          ...pickByLevel(shortPool, 'VD', 2, used)
+        ];
+        selected = [...shuffle(p1), ...shuffle(p2), ...shuffle(p3)];
+      }
+      return selected;
+    }
+
+    function startExam(mode) {
+      if (examState.timerId) clearInterval(examState.timerId);
+      const questions = generateExam(mode);
+      const isOfficial = examStyle === 'official';
+      const minutes = 50;
+      examState = {
+        mode,
+        style: examStyle,
+        questions,
+        answers: {},
+        flagged: new Set(),
+        shownHints: new Set(),
+        shownExplanations: new Set(),
+        submitted: false,
+        timerId: null,
+        secondsLeft: minutes * 60
+      };
+
+      const styleText = isOfficial ? 'Thi thật · 50 phút' : 'Luyện tập · Không tính giờ';
+      const labels = {
+        basic: `Mục 1 · Đề Cơ bản – Khá (${styleText})`,
+        hard: `Mục 2 · Đề Những câu khó (${styleText})`,
+        standard: `Mục 3 · Đề Tổng hòa chuẩn 40-30-20-10 (${styleText})`
+      };
+      document.getElementById('exam-mode-label').textContent = labels[mode];
+      document.getElementById('exam-config').classList.add('hidden');
+      document.getElementById('exam-active').classList.remove('hidden');
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      document.getElementById('exam-submit-btn').classList.remove('hidden');
+      document.getElementById('exam-new-btn').classList.add('hidden');
+
+      renderExamQuestions();
+      renderExamNav();
+
+      const timerEl = document.getElementById('exam-timer');
+      if (isOfficial) {
+        updateTimerDisplay();
+        examState.timerId = setInterval(() => {
+          examState.secondsLeft--;
+          updateTimerDisplay();
+          if (examState.secondsLeft <= 0) {
+            clearInterval(examState.timerId);
+            submitExam();
+          }
+        }, 1000);
+      } else {
+        timerEl.textContent = 'Không tính giờ';
+      }
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, examState.secondsLeft) / 60);
+      const s = Math.max(0, examState.secondsLeft) % 60;
+      document.getElementById('exam-timer').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function isQuestionAnswered(q) {
+      const val = examState.answers[q.id];
+      if (q.type === 'mcq') return val !== undefined;
+      if (q.type === 'tf') return Array.isArray(val) && val.some(v => v === true || v === false);
+      if (q.type === 'short') return val !== undefined && String(val).trim() !== '';
+      return false;
+    }
+
+    function renderExamNav() {
+      const grid = document.getElementById('exam-nav-grid');
+      const answeredCount = examState.questions.filter(isQuestionAnswered).length;
+      document.getElementById('exam-answered-count').textContent = `${answeredCount}/${examState.questions.length} đã làm`;
+
+      grid.innerHTML = examState.questions.map((q, i) => {
+        let cls = 'border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        if (examState.flagged.has(q.id)) {
+          cls = 'bg-amber-400 text-slate-900 font-bold border-amber-400';
+        } else if (isQuestionAnswered(q)) {
+          cls = 'bg-indigo-600 text-white font-bold border-indigo-600';
+        }
+        return `<button onclick="document.getElementById('exam-q-${i}').scrollIntoView({behavior:'smooth', block:'center'})" class="h-9 rounded-lg text-xs transition ${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById('exam-questions-container');
+      const letters = ['A', 'B', 'C', 'D'];
+      const stLabels = ['a', 'b', 'c', 'd'];
+      let currentPart = '';
+
+      container.innerHTML = examState.questions.map((q, i) => {
+        const partName = q.type === 'mcq'
+          ? 'Phần I. Trắc nghiệm nhiều phương án lựa chọn'
+          : q.type === 'tf'
+            ? 'Phần II. Trắc nghiệm Đúng / Sai (mỗi câu 4 ý)'
+            : 'Phần III. Trắc nghiệm trả lời ngắn';
+        let partHeader = '';
+        if (partName !== currentPart) {
+          currentPart = partName;
+          partHeader = `<div class="pt-2 pb-1 text-sm sm:text-base font-extrabold text-indigo-700 dark:text-indigo-400 border-b border-slate-200 dark:border-slate-800">${partName}</div>`;
+        }
+
+        const badge = LEVEL_BADGE[q.level];
+        const flagged = examState.flagged.has(q.id);
+        let bodyHtml = '';
+
+        if (q.type === 'mcq') {
+          const chosen = examState.answers[q.id];
+          bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${q.options.map((opt, idx) => {
+            let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+            if (examState.submitted) {
+              if (idx === q.answer) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15';
+              else if (idx === chosen && chosen !== q.answer) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-500/15';
+            } else if (idx === chosen) {
+              cls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-800 dark:text-indigo-200';
+            }
+            return `
+              <button type="button" ${examState.submitted ? 'disabled' : ''} onclick="setExamMcq(${q.id}, ${idx})"
+                class="flex items-start gap-2.5 p-3 rounded-xl border text-left text-sm transition ${cls}">
+                <span class="w-6 h-6 shrink-0 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>`;
+          }).join('')}</div>`;
+        } else if (q.type === 'tf') {
+          const arr = examState.answers[q.id] || [null, null, null, null];
+          bodyHtml = `<div class="space-y-2">${q.statements.map((st, idx) => {
+            const val = arr[idx];
+            const rightVal = q.answer[idx];
+            const isCorrect = examState.submitted && val === rightVal;
+            const isWrong = examState.submitted && val !== rightVal;
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border ${isCorrect ? 'border-emerald-400 bg-emerald-50/50 dark:bg-emerald-500/10' : isWrong ? 'border-rose-400 bg-rose-50/50 dark:bg-rose-500/10' : 'border-slate-200 dark:border-slate-700'}">
+                <div class="text-sm"><strong>${stLabels[idx]})</strong> ${st}</div>
+                <div class="flex gap-1.5 shrink-0">
+                  <button type="button" ${examState.submitted ? 'disabled' : ''} onclick="setExamTf(${q.id}, ${idx}, true)"
+                    class="px-3 py-1 rounded-lg text-xs font-bold border transition ${val === true ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800'}">Đúng</button>
+                  <button type="button" ${examState.submitted ? 'disabled' : ''} onclick="setExamTf(${q.id}, ${idx}, false)"
+                    class="px-3 py-1 rounded-lg text-xs font-bold border transition ${val === false ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800'}">Sai</button>
+                </div>
+              </div>`;
+          }).join('')}</div>`;
+        } else {
+          const val = examState.answers[q.id] ?? '';
+          const numeric = parseFloat(String(val).replace(',', '.'));
+          const ok = examState.submitted && !isNaN(numeric) && Math.abs(numeric - q.answer) <= (q.tolerance || 0.05);
+          bodyHtml = `
+            <div class="flex flex-wrap items-center gap-3">
+              <input type="text" inputmode="decimal" ${examState.submitted ? 'disabled' : ''} value="${val}"
+                oninput="setExamShort(${q.id}, this.value)"
+                placeholder="Nhập đáp án số (vd: 0.4 hoặc 500)"
+                class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              ${examState.submitted ? `<span class="text-sm font-bold ${ok ? 'text-emerald-600' : 'text-rose-600'}">${ok ? '✓ Đúng' : `✗ Đáp án đúng: ${q.answer}`}</span>` : ''}
+            </div>`;
+        }
+
+        return `
+          ${partHeader}
+          <article id="exam-q-${i}" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-sm">Câu ${i + 1}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${badge.cls}">${badge.label}</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">${q.lesson}</span>
+              </div>
+              <button type="button" onclick="toggleFlag(${q.id})" class="text-xs px-2.5 py-1 rounded-lg border transition ${flagged ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                ${flagged ? '★ Đã đánh dấu' : '☆ Xem lại'}
+              </button>
+            </div>
+            <p class="text-sm sm:text-base font-medium leading-relaxed mb-4">${q.question}</p>
+            ${bodyHtml}
+            ${(!examState.submitted && examState.style === 'practice') ? `
+              <div class="mt-4 flex flex-wrap gap-2">
+                <button type="button" onclick="togglePracticeHint(${q.id})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/40 transition">
+                  ${examState.shownHints.has(q.id) ? '▲ Ẩn gợi ý' : '💡 Gợi ý'}
+                </button>
+                <button type="button" onclick="togglePracticeExplanation(${q.id})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/40 transition">
+                  ${examState.shownExplanations.has(q.id) ? '▲ Ẩn giải nghĩa' : '📖 Xem giải nghĩa / Lời giải'}
+                </button>
+              </div>
+              ${examState.shownHints.has(q.id) ? `
+                <div class="mt-3 p-3 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                  ${getHintForQuestion(q)}
+                </div>
+              ` : ''}
+              ${examState.shownExplanations.has(q.id) ? `
+                <div class="mt-3 p-3.5 rounded-xl bg-sky-50/70 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                  <strong class="text-sky-700 dark:text-sky-300">Giải nghĩa / Lời giải:</strong> ${q.explanation}
+                </div>
+              ` : ''}
+            ` : ''}
+            ${examState.submitted ? `
+              <div class="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <strong class="text-indigo-600 dark:text-indigo-400">Lời giải:</strong> ${q.explanation}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      renderMath(container);
+    }
+
+    function setExamMcq(qId, idx) {
+      examState.answers[qId] = idx;
+      renderExamQuestions();
+      renderExamNav();
+    }
+
+    function setExamTf(qId, stIdx, val) {
+      if (!Array.isArray(examState.answers[qId])) examState.answers[qId] = [null, null, null, null];
+      examState.answers[qId][stIdx] = val;
+      renderExamQuestions();
+      renderExamNav();
+    }
+
+    function setExamShort(qId, val) {
+      examState.answers[qId] = val;
+      renderExamNav();
+    }
+
+    function toggleFlag(qId) {
+      if (examState.flagged.has(qId)) examState.flagged.delete(qId);
+      else examState.flagged.add(qId);
+      renderExamQuestions();
+      renderExamNav();
+    }
+
+    function openConfirmSubmitModal() {
+      const answered = examState.questions.filter(isQuestionAnswered).length;
+      const total = examState.questions.length;
+      document.getElementById('confirm-modal-text').textContent =
+        answered < total
+          ? `Bạn mới làm ${answered}/${total} câu. Bạn có chắc muốn nộp bài ngay không?`
+          : `Bạn đã trả lời đủ ${total}/${total} câu. Sẵn sàng xem điểm và lời giải chi tiết chứ?`;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmSubmitModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitExam() {
+      closeConfirmSubmitModal();
+      if (examState.timerId) clearInterval(examState.timerId);
+      examState.submitted = true;
+      document.getElementById('exam-submit-btn').classList.add('hidden');
+      document.getElementById('exam-new-btn').classList.remove('hidden');
+
+      // Scoring on 10-point scale:
+      // Part I (MCQ): 3.0 pts total (or proportional), Part II (TF): 4.0 pts, Part III (Short): 3.0 pts
+      const p1 = examState.questions.filter(q => q.type === 'mcq');
+      const p2 = examState.questions.filter(q => q.type === 'tf');
+      const p3 = examState.questions.filter(q => q.type === 'short');
+
+      const s1Correct = p1.filter(q => examState.answers[q.id] === q.answer).length;
+      const s1Pts = p1.length ? (s1Correct / p1.length) * 3.0 : 0;
+
+      // Standard GDPT 2018 TF partial scoring per question (1/4 -> 10%, 2/4 -> 25%, 3/4 -> 50%, 4/4 -> 100%)
+      const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
+      const s2RatioSum = p2.reduce((acc, q) => {
+        const arr = examState.answers[q.id] || [];
+        const rightCount = q.answer.filter((ans, idx) => arr[idx] === ans).length;
+        return acc + tfScale[rightCount];
+      }, 0);
+      const s2Pts = p2.length ? (s2RatioSum / p2.length) * 4.0 : 0;
+
+      const s3Correct = p3.filter(q => {
+        const num = parseFloat(String(examState.answers[q.id] ?? '').replace(',', '.'));
+        return !isNaN(num) && Math.abs(num - q.answer) <= (q.tolerance || 0.05);
+      }).length;
+      const s3Pts = p3.length ? (s3Correct / p3.length) * 3.0 : 0;
+
+      const totalScore = (s1Pts + s2Pts + s3Pts).toFixed(2);
+
+      // Percentage by cognitive level
+      const lvBars = ['NB', 'TH', 'VD', 'VDC'].map(lv => {
+        const list = examState.questions.filter(q => q.level === lv);
+        if (!list.length) return '';
+        let earned = 0;
+        list.forEach(q => {
+          if (q.type === 'mcq' && examState.answers[q.id] === q.answer) earned += 1;
+          else if (q.type === 'tf') {
+            const arr = examState.answers[q.id] || [];
+            earned += q.answer.filter((ans, idx) => arr[idx] === ans).length / 4;
+          } else if (q.type === 'short') {
+            const num = parseFloat(String(examState.answers[q.id] ?? '').replace(',', '.'));
+            if (!isNaN(num) && Math.abs(num - q.answer) <= (q.tolerance || 0.05)) earned += 1;
+          }
+        });
+        const pct = Math.round((earned / list.length) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>${LEVEL_BADGE[lv].label} (${list.length} câu)</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const banner = document.getElementById('exam-result-banner');
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-500 p-5 sm:p-6 shadow-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-4 text-center md:border-r border-slate-200 dark:border-slate-800 md:pr-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tổng điểm (Thang 10)</div>
+              <div class="text-5xl font-extrabold text-indigo-600 dark:text-indigo-400 my-1">${totalScore}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">
+                P.I: <strong>${s1Pts.toFixed(2)}/3</strong> · P.II: <strong>${s2Pts.toFixed(2)}/4</strong> · P.III: <strong>${s3Pts.toFixed(2)}/3</strong>
+              </div>
+            </div>
+            <div class="md:col-span-8 space-y-2.5">${lvBars}</div>
+          </div>
+        </div>
+      `;
+
+      renderExamQuestions();
+      banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function exitExamToConfig() {
+      if (examState.timerId) clearInterval(examState.timerId);
+      document.getElementById('exam-active').classList.add('hidden');
+      document.getElementById('exam-config').classList.remove('hidden');
+    }
+
+    // Initialize UI on load
+    document.addEventListener('DOMContentLoaded', () => {
+      updateReviewConfigUI();
+      setTimeout(() => renderMath(document.body), 250);
+    });
+  </script>
+</body>
+</html>
